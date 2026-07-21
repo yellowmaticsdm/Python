@@ -1,0 +1,77 @@
+
+1. Find Largest Element in Array
+
+def find_max(arr):
+    max_val = arr[0]
+    for num in arr:
+        if num > max_val:
+            max_val = num
+    return max_val
+
+# Example
+arr = [10, 45, 23, 67, 12]
+print(find_max(arr))  # Output: 67
+
+
+2. Reverse an Array (In-Place):
+def reverse_array(arr):
+    left, right = 0, len(arr)-1
+    while left < right:
+        arr[left], arr[right] = arr[right], arr[left]
+        left += 1
+        right -= 1
+    return arr
+
+# Example
+arr = [1, 2, 3, 4, 5]
+print(reverse_array(arr))  # [5, 4, 3, 2, 1]
+
+3. Remove Duplicates from Sorted Array (In-Place)
+def remove_duplicates(arr):
+    if not arr:
+        return 0
+    slow = 0
+    for fast in range(1, len(arr)):
+        if arr[fast] != arr[slow]:
+            slow += 1
+            arr[slow] = arr[fast]
+    return slow + 1
+
+# Example
+arr = [1, 1, 2, 2, 3, 4, 4]
+print(remove_duplicates(arr))  # Returns 4
+
+
+4. Move All Zeroes to End
+def move_zeroes(arr):
+    slow = 0
+    for fast in range(len(arr)):
+        if arr[fast] != 0:
+            arr[slow], arr[fast] = arr[fast], arr[slow]
+            slow += 1
+
+# Example
+arr = [0, 1, 0, 3, 12]
+move_zeroes(arr)
+print(arr)  # [1, 3, 12, 0, 0]
+
+
+5. Find Second Largest Element
+def second_largest(arr):
+    if len(arr) < 2:
+        return None
+    first = second = float('-inf')
+    for num in arr:
+        if num > first:
+            second = first
+            first = num
+        elif num > second and num != first:
+            second = num
+    return second
+
+# Example
+arr = [12, 35, 1, 10, 34, 1]
+print(second_largest(arr))  # 34
+
+
+
