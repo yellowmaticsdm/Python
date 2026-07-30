@@ -1,0 +1,73 @@
+1. Second Largest Element (Without Sorting)
+
+def second_largest(arr):
+    if len(arr) < 2:
+        return None
+    first = second = float('-inf')
+    for num in arr:
+        if num > first:
+            second = first
+            first = num
+        elif num > second and num != first:
+            second = num
+    return second
+
+# Example
+arr = [12, 35, 1, 10, 34, 1]
+print(second_largest(arr))  # Output: 34
+
+
+2. Remove Duplicates from Sorted Array (In-Place):
+def remove_duplicates(arr):
+    if not arr:
+        return 0
+    slow = 0
+    for fast in range(1, len(arr)):
+        if arr[fast] != arr[slow]:
+            slow += 1
+            arr[slow] = arr[fast]
+    return slow + 1
+
+# Example
+arr = [1, 1, 2, 2, 3, 4, 4]
+print(remove_duplicates(arr))  # Returns 4
+
+
+3. Rotate Array by K Positions (Reversal Method)
+def rotate(arr, k):
+    k = k % len(arr)
+    arr.reverse()
+    arr[:k] = reversed(arr[:k])
+    arr[k:] = reversed(arr[k:])
+    return arr
+
+# Example
+arr = [1, 2, 3, 4, 5]
+print(rotate(arr, 2))  # Output: [4, 5, 1, 2, 3]
+
+4. Move Zeroes to End (In-Place):
+
+def move_zeroes(arr):
+    slow = 0
+    for fast in range(len(arr)):
+        if arr[fast] != 0:
+            arr[slow], arr[fast] = arr[fast], arr[slow]
+            slow += 1
+
+# Example
+arr = [0, 1, 0, 3, 12]
+move_zeroes(arr)
+print(arr)  # Output: [1, 3, 12, 0, 0]
+
+
+5. Maximum Subarray Sum (Kadane’s Algorithm)
+def max_subarray_sum(arr):
+    max_sum = curr_sum = arr[0]
+    for i in range(1, len(arr)):
+        curr_sum = max(arr[i], curr_sum + arr[i])
+        max_sum = max(max_sum, curr_sum)
+    return max_sum
+
+# Example
+arr = [-2, 1, -3, 4, -1, 2, 1, -5, 4]
+print(max_subarray_sum(arr))  # Output: 6
